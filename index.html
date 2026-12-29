@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJ Cleaning Solutions | 24/7 Mombasa</title>
+  <style>
+    :root {
+      --blue: #0b5ed7;
+      --navy: #072a6c;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --yellow: #facc15;
+      --ink: #0f172a;
+      --muted: #475569;
+      --bg: #eef6ff;
+      --card: #ffffff;
+      --line: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #dcfce7 0%, var(--bg) 28%, #e0f2fe 100%);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    .topbar a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      border-bottom: 6px solid var(--green);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 900;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; }
+    .tagline { font-size: 1.15rem; color: var(--yellow); font-weight: 700; margin: 0.4rem 0; }
+    .slogan {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      margin: 0.5rem 0 1rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-light { background: #fff; color: var(--navy); }
+    main { max-width: 1060px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; }
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(7, 42, 108, 0.08);
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .poster-note {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      border-left: 6px solid var(--green);
+      padding-left: 0.65rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #fff;
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-head {
+      background: var(--blue);
+      color: #fff;
+      padding: 0.65rem 0.85rem;
+      font-weight: 800;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .card-body { padding: 0.95rem; text-align: center; }
+    .price-pill {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 900;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .sub-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--green-dark);
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .checks { list-style: none; display: grid; gap: 0.5rem; font-weight: 600; }
+    .checks li::before { content: "✔ "; color: var(--green); font-weight: 900; }
+    .areas { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .areas span {
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    form { display: grid; gap: 0.75rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+    }
+    footer {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-weight: 700;
+    }
+    footer p { font-weight: 400; opacity: 0.9; margin-top: 0.35rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>24/7 Working Hours • Mombasa</span>
+    <span>
+      <a href="tel:0184333122">0184333122</a> •
+      <a href="mailto:mjcleaningsolutions2026@gmail.com">mjcleaningsolutions2026@gmail.com</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="badge">24/7 WORKING HOURS</div>
+    <h1>MJ CLEANING SOLUTIONS</h1>
+    <div class="tagline">Fresh, Spotless, and Affordable!</div>
+    <div class="slogan">DON'T STRESS ABOUT THE MESS — WE CLEAN, YOU RELAX!</div>
+    <div class="cta-row">
+      <a class="btn btn-wa" href="#book">Book on WhatsApp</a>
+      <a class="btn btn-light" href="#poster">View Full Poster</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="poster" class="panel poster-wrap">
+      <h2>Official Poster</h2>
+      <img src="poster.jpg" alt="MJ Cleaning Solutions Poster" />
+      <p class="poster-note">Upload your poster image as <strong>poster.jpg</strong> in the repository root so it appears above.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Services &amp; Pricing</h2>
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <div class="info-grid">
+      <section class="panel">
+        <h2>Why Choose Us</h2>
+        <ul class="checks">
+          <li>Professional Service</li>
+          <li>Eco-Friendly Products</li>
+          <li>Trained &amp; Trusted Team</li>
+          <li>Affordable Prices</li>
+          <li>Timely &amp; Reliable</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Serving All of Mombasa</h2>
+        <div class="areas">
+          <span>Mwembe Tayari</span><span>Posta</span><span>Ganjoni</span><span>Tudor</span>
+          <span>Makupa</span><span>Kaa Chonjo</span><span>Lights</span><span>Kongowea</span>
+          <span>Mshomoroni</span><span>Milango Saba</span><span>Bamburi</span><span>Bombolulu</span>
+          <span>Nyali</span><span>Mkoman</span><span>Majengo</span><span>Shimanzi</span>
+          <span>Zamaria</span><span>Kiembeni</span><span>Likoni</span><span>Ukunda</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="book" class="panel" style="margin-top: 1.5rem;">
+      <h2>Book a Cleaning (WhatsApp)</h2>
+      <form id="bookingForm">
+        <input type="text" id="clientName" placeholder="Your name" required />
+        <input type="text" id="clientArea" placeholder="Area / Estate (e.g. Likoni, Nyali, Bamburi)" required />
+        <select id="serviceSelect"></select>
+        <textarea id="notes" rows="3" placeholder="Number of seats / rooms / preferred time"></textarea>
+        <button class="btn btn-wa" type="submit">Send Booking on WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>Healthy Spaces | Happy Family | Productive Workplace</div>
+    <p>Call / WhatsApp: 0184333122 • mjcleaningsolutions2026@gmail.com</p>
+  </footer>
+
+  <script>
+    const services = [
+      { title: "Sofa Cleaning", tag: "KSh 550 per seat", isPrice: true },
+      { title: "Carpet Cleaning", tag: "KSh 300 per m²", isPrice: true },
+      { title: "Mattress Cleaning", tag: "KSh 1,000 each", isPrice: true },
+      { title: "Dining Chair Cleaning", tag: "KSh 200 each", isPrice: true },
+      { title: "Small Door Mats", tag: "KSh 140 each", isPrice: true },
+      { title: "Deep Cleaning", tag: "Homes, Offices & More", isPrice: false },
+      { title: "Barber Shops Cleaning", tag: "Commercial Care", isPrice: false },
+      { title: "Salons Cleaning", tag: "Commercial Care", isPrice: false },
+      { title: "Apartment Cleaning", tag: "Clean & Fresh Homes", isPrice: false },
+      { title: "Estate Cleaning", tag: "Well-Maintained Estates", isPrice: false },
+      { title: "Post Construction Cleaning", tag: "Move In with Confidence", isPrice: false },
+      { title: "Car Washing (Interior & Exterior)", tag: "Shine on the Road", isPrice: false }
+    ];
+
+    const grid = document.getElementById("servicesGrid");
+    const select = document.getElementById("serviceSelect");
+
+    services.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">${s.title}</div>
+        <div class="card-body">
+          <span class="${s.isPrice ? "price-pill" : "sub-pill"}">${s.tag}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      const opt = document.createElement("option");
+      opt.value = `${s.title} (${s.tag})`;
+      opt.textContent = `${s.title} — ${s.tag}`;
+      select.appendChild(opt);
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const area = document.getElementById("clientArea").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const notes = document.getElementById("notes").value.trim();
+      const msg = `Hello MJ Cleaning Solutions, I'm ${name} in ${area}. Booking: ${service}.${notes ? " Notes: " + notes : ""}`;
+      window.open(`https://wa.me/254184333122?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
